@@ -2,10 +2,10 @@ const mysql = require('mysql2');
 
 const connection = mysql.createConnection({
   host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'Salinas_Gia',
-  password: process.env.DB_PASS || '123455',
-  database: process.env.DB_NAME || 'lab_auth',
-  db_port: process.env.DB_PORT || "3306", 
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || 'mypassword',
+  database: process.env.DB_NAME || 'auth_db',
+  port: process.env.DB_PORT || 3306   // ✅ use 'port', not 'db_port'
 });
 
 connection.connect(err => {
